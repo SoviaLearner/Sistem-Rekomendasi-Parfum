@@ -107,7 +107,33 @@ backend/.dockerignore
 render.yaml
 ```
 
-Rekomendasi deploy termudah:
+### Opsi 1: Koyeb Free Instance
+
+Ini opsi gratis yang direkomendasikan untuk demo.
+
+1. Buka `https://app.koyeb.com`.
+2. Login atau daftar dengan GitHub.
+3. Pilih `Create Service`.
+4. Source: GitHub repository `SoviaLearner/Sistem-Rekomendasi-Parfum`.
+5. Builder: Dockerfile.
+6. Root directory: `backend`.
+7. Instance type: `Free`.
+8. Region: Frankfurt atau Washington, D.C.
+9. Port: `8000`.
+10. Deploy.
+
+Setelah deploy selesai, cek:
+
+```text
+https://nama-service.koyeb.app/health
+https://nama-service.koyeb.app/docs
+```
+
+Jika `/health` mengembalikan `status: ok`, backend sudah siap dipakai frontend.
+
+### Opsi 2: Render Free Web Service
+
+Render juga bisa dipakai, tetapi free service biasanya memiliki cold start setelah idle.
 
 1. Push project ke GitHub.
 2. Buka Render.com.
