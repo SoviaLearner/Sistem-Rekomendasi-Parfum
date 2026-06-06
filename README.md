@@ -107,9 +107,32 @@ backend/.dockerignore
 render.yaml
 ```
 
-### Opsi 1: Koyeb Free Instance
+### Opsi 1: Hugging Face Spaces Docker
 
-Ini opsi gratis yang direkomendasikan untuk demo.
+Ini opsi paling sederhana jika ingin gratis tanpa billing/card untuk demo publik.
+
+1. Buka `https://huggingface.co/spaces`.
+2. Pilih `Create new Space`.
+3. Isi Space name, misalnya `selaraswangi-api`.
+4. Pilih SDK: `Docker`.
+5. Visibility: `Public`.
+6. Setelah Space dibuat, pilih tab `Files`.
+7. Upload/copy isi folder `backend/` ke Space, atau push folder `backend/` ke repo Space via Git.
+8. Pastikan Dockerfile listen ke port `7860`.
+9. Tunggu build selesai.
+
+Endpoint backend nanti dapat dicek di:
+
+```text
+https://username-selaraswangi-api.hf.space/health
+https://username-selaraswangi-api.hf.space/docs
+```
+
+Jika `/health` mengembalikan `status: ok`, pakai URL `.hf.space` itu sebagai `NEXT_PUBLIC_API_BASE_URL` di Vercel.
+
+### Opsi 2: Koyeb Free Instance
+
+Koyeb juga gratis untuk satu web service, tetapi beberapa akun/region bisa meminta verifikasi tambahan.
 
 1. Buka `https://app.koyeb.com`.
 2. Login atau daftar dengan GitHub.
@@ -119,7 +142,7 @@ Ini opsi gratis yang direkomendasikan untuk demo.
 6. Root directory: `backend`.
 7. Instance type: `Free`.
 8. Region: Frankfurt atau Washington, D.C.
-9. Port: `8000`.
+9. Port: `7860`, atau set environment variable `PORT=8000` jika ingin port `8000`.
 10. Deploy.
 
 Setelah deploy selesai, cek:
@@ -131,7 +154,7 @@ https://nama-service.koyeb.app/docs
 
 Jika `/health` mengembalikan `status: ok`, backend sudah siap dipakai frontend.
 
-### Opsi 2: Render Free Web Service
+### Opsi 3: Render Free Web Service
 
 Render juga bisa dipakai, tetapi free service biasanya memiliki cold start setelah idle.
 
