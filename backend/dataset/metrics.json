@@ -1,0 +1,8 @@
+{
+  "total_rows": 20772,
+  "train_rows": 16617,
+  "test_rows": 4155,
+  "mean_best_similarity_percent": 65.14948920106221,
+  "median_best_similarity_percent": 63.52516195684934,
+  "coverage_at_20_percent": 1.0
+}

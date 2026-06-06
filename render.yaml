@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: selaraswangi-api
+    env: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /health
